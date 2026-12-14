@@ -56,6 +56,9 @@ fi
 
 # 2. Copy device tree, prebuilt kernel, and vendor blobs (Soong/find do not follow symlinks outside /src)
 mkdir -p device/samsung vendor/samsung
+for d in device/samsung/gta7lite device/samsung/gta7lite-kernel vendor/samsung/gta7lite; do
+    [ -L "$d" ] && rm -f "$d"
+done
 rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite/" device/samsung/gta7lite/
 rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite-kernel/" device/samsung/gta7lite-kernel/
 rsync -a --delete "$REPO_ROOT/vendor/samsung/gta7lite/" vendor/samsung/gta7lite/
