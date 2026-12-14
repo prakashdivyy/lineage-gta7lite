@@ -50,14 +50,15 @@ fi
 mkdir -p .repo/local_manifests
 cp "$REPO_ROOT/local_manifests/gta7lite.xml" .repo/local_manifests/
 
-repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j"$SYNC_JOBS"
+if [ "${SKIP_SYNC:-0}" != "1" ]; then
+    repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j"$SYNC_JOBS"
+fi
 
-# 2. Link device tree, prebuilt kernel, and vendor blobs from this repository
+# 2. Copy device tree, prebuilt kernel, and vendor blobs (Soong/find do not follow symlinks outside /src)
 mkdir -p device/samsung vendor/samsung
-rm -rf device/samsung/gta7lite device/samsung/gta7lite-kernel vendor/samsung/gta7lite
-ln -sfn "$REPO_ROOT/device/samsung/gta7lite" device/samsung/gta7lite
-ln -sfn "$REPO_ROOT/device/samsung/gta7lite-kernel" device/samsung/gta7lite-kernel
-ln -sfn "$REPO_ROOT/vendor/samsung/gta7lite" vendor/samsung/gta7lite
+rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite/" device/samsung/gta7lite/
+rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite-kernel/" device/samsung/gta7lite-kernel/
+rsync -a --delete "$REPO_ROOT/vendor/samsung/gta7lite/" vendor/samsung/gta7lite/
 
 # 3. Apply Samsung IMS Sem* framework shims
 python3 "$REPO_ROOT/patches/frameworks_base/apply_ims_patches.py" "$LINEAGE_DIR"
@@ -70,7 +71,8 @@ ccache -M 50G || true
 # AOSP build/envsetup.sh references unset variables (e.g. $TOP), so disable set -u
 set +u
 source build/envsetup.sh
-lunch lineage_gta7lite-userdebug
+# Android 14 QPR2+ uses release-config lunch (e.g. ap2a); breakfast auto-selects it
+breakfast gta7lite userdebug || lunch lineage_gta7lite-ap2a-userdebug || lunch lineage_gta7lite-userdebug
 mka bacon -j"$JOBS"
 
 echo "=== Build Complete ==="
