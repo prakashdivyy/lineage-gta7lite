@@ -1,6 +1,7 @@
 # Build outputs & large binaries
 out/
 *.img
+!device/samsung/gta7lite-kernel/dtbo.img
 *.img.gz
 *.zip
 *.tar

@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// Automatically generated vendor modules for SM-T225 (gta7lite)
+
+soong_namespace {
+}
+
+android_app_import {
+    name: "imsservice",
+    owner: "samsung",
+    apk: "proprietary/system/priv-app/imsservice/imsservice.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+cc_prebuilt_binary {
+    name: "imsd",
+    owner: "samsung",
+    srcs: ["proprietary/system/bin/imsd"],
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}

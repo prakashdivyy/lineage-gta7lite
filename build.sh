@@ -26,10 +26,12 @@ cp "$REPO_ROOT/local_manifests/gta7lite.xml" .repo/local_manifests/
 
 repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j"$JOBS"
 
-# 2. Link device tree from this repository
-mkdir -p device/samsung
-rm -rf device/samsung/gta7lite
+# 2. Link device tree, prebuilt kernel, and vendor blobs from this repository
+mkdir -p device/samsung vendor/samsung
+rm -rf device/samsung/gta7lite device/samsung/gta7lite-kernel vendor/samsung/gta7lite
 ln -sfn "$REPO_ROOT/device/samsung/gta7lite" device/samsung/gta7lite
+ln -sfn "$REPO_ROOT/device/samsung/gta7lite-kernel" device/samsung/gta7lite-kernel
+ln -sfn "$REPO_ROOT/vendor/samsung/gta7lite" vendor/samsung/gta7lite
 
 # 3. Apply Samsung IMS Sem* framework shims
 python3 "$REPO_ROOT/patches/frameworks_base/apply_ims_patches.py" "$LINEAGE_DIR"
