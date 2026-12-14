@@ -2,16 +2,42 @@
 set -euo pipefail
 
 # One-command LineageOS 21 build script for Samsung Galaxy Tab A7 Lite (SM-T225 / gta7lite)
-# Run on a Linux x86_64 host (recommended: 16+ vCPU, 32+ GB RAM, 350+ GB disk)
+# Auto-tunes JOBS & Java heap on low-RAM machines (<= 12 GB RAM, e.g. 8 GB + 40 GB swap).
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LINEAGE_DIR="${LINEAGE_DIR:-$HOME/lineage-21}"
-JOBS="${JOBS:-$(nproc)}"
+
+# Detect total RAM in GB
+TOTAL_RAM_GB="$(awk '/MemTotal/ {printf "%d", $2/1024/1024}' /proc/meminfo 2>/dev/null || echo 16)"
+
+# Sync uses more threads (network-bound); compile jobs auto-cap on low-RAM hosts
+SYNC_JOBS="${SYNC_JOBS:-8}"
+if [ -z "${JOBS:-}" ]; then
+    if [ "$TOTAL_RAM_GB" -le 12 ]; then
+        JOBS=2
+    elif [ "$TOTAL_RAM_GB" -le 20 ]; then
+        JOBS=4
+    else
+        JOBS="$(nproc)"
+    fi
+fi
+
+if [ -z "${_JAVA_OPTIONS:-}" ] && [ "$TOTAL_RAM_GB" -le 12 ]; then
+    export _JAVA_OPTIONS="-Xmx4g"
+fi
+
+# Ensure git identity is configured (required by repo init inside fresh Docker containers)
+git config --global user.name >/dev/null 2>&1 || git config --global user.name "gta7lite Builder"
+git config --global user.email >/dev/null 2>&1 || git config --global user.email "builder@gta7lite.local"
+git config --global color.ui true
 
 echo "=== LineageOS 21 Builder for SM-T225 (gta7lite) ==="
-echo "Repo root:   $REPO_ROOT"
-echo "Lineage dir: $LINEAGE_DIR"
-echo "CPU jobs:    $JOBS"
+echo "Repo root:    $REPO_ROOT"
+echo "Lineage dir:  $LINEAGE_DIR"
+echo "Detected RAM: ${TOTAL_RAM_GB} GB"
+echo "Sync jobs:    $SYNC_JOBS"
+echo "Compile jobs: $JOBS"
+echo "Java options: ${_JAVA_OPTIONS:-default}"
 
 mkdir -p "$LINEAGE_DIR"
 cd "$LINEAGE_DIR"
@@ -24,7 +50,7 @@ fi
 mkdir -p .repo/local_manifests
 cp "$REPO_ROOT/local_manifests/gta7lite.xml" .repo/local_manifests/
 
-repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j"$JOBS"
+repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune -j"$SYNC_JOBS"
 
 # 2. Link device tree, prebuilt kernel, and vendor blobs from this repository
 mkdir -p device/samsung vendor/samsung
