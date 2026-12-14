@@ -16,9 +16,10 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay
 
-# Init scripts (Samsung imsd native daemon)
+# Init scripts (Samsung imsd native daemon) & prebuilt DTB for boot/recovery images
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/init/imsd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/imsd.rc
+    $(LOCAL_PATH)/configs/init/imsd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/imsd.rc \
+    $(LOCAL_PATH)-kernel/dtb:dtb.img
 
 # Audio (use stock vendor stereo audio policy — do not override with phone mono routing)
 PRODUCT_PACKAGES += \
