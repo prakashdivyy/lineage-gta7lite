@@ -74,8 +74,27 @@ ccache -M 50G || true
 # AOSP build/envsetup.sh references unset variables (e.g. $TOP), so disable set -u
 set +u
 source build/envsetup.sh
-# Android 14 QPR2+ uses release-config lunch (e.g. ap2a); breakfast auto-selects it
-breakfast gta7lite userdebug || lunch lineage_gta7lite-ap2a-userdebug || lunch lineage_gta7lite-userdebug
+
+# Auto-detect the active release config (e.g. ap2a, ap1a) for Android 14 QPR2+
+RELEASE="${TARGET_RELEASE:-}"
+if [ -z "$RELEASE" ]; then
+    for cand in ap2a ap1a trunk_staging; do
+        if [ -f "build/release/build_config/${cand}.scl" ] || \
+           [ -f "build/release/release_configs/${cand}.textproto" ] || \
+           [ -f "vendor/lineage/release/release_configs/${cand}.textproto" ]; then
+            RELEASE="$cand"
+            break
+        fi
+    done
+fi
+if [ -z "$RELEASE" ]; then
+    # Fallback: grab the first release config file present
+    first_rc="$(ls build/release/build_config/*.scl build/release/release_configs/*.textproto 2>/dev/null | head -n 1 || true)"
+    RELEASE="$(basename "${first_rc%.*}")"
+fi
+
+echo "Using lunch combo: lineage_gta7lite-${RELEASE}-userdebug"
+lunch "lineage_gta7lite-${RELEASE}-userdebug"
 mka bacon -j"$JOBS"
 
 echo "=== Build Complete ==="
