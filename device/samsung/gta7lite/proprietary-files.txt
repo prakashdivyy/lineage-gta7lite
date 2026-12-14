@@ -1,0 +1,52 @@
+# Proprietary files for Samsung Galaxy Tab A7 Lite LTE (SM-T225 / gta7lite)
+# Extracted from stock T225XXSBEYE4 (Android 14) / device_dump/
+
+# Samsung IMS Native Stack (System)
+system/bin/imsd
+system/lib64/libsec-ims.so
+system/lib64/libaresdns.so
+system/lib64/libresampler_ims.so
+system/lib64/libsecril-client.so
+system/lib/libsecril-client.so
+system_ext/lib64/libimsma.so
+system_ext/lib64/libimsma_adapt.so
+system_ext/lib64/libimsma_rtp.so
+system_ext/lib64/libimsma_socketwrapper.so
+system_ext/lib64/libcomutils.so
+system_ext/lib64/libsignal.so
+system_ext/lib64/libsink.so
+system_ext/lib64/libsource.so
+system_ext/lib64/libvcodec_cap.so
+system_ext/lib/libvcodec_cap.so
+
+# Samsung IMS Privileged App (Re-signed with LineageOS platform key during build)
+system/priv-app/imsservice/imsservice.apk
+
+# Vendor RIL, Modem & NVRAM
+vendor/bin/hw/rild
+vendor/bin/ccci_mdinit
+vendor/bin/ccci_rpcd
+vendor/bin/nvram_daemon
+vendor/bin/secril_config_svc
+vendor/bin/rcs_volte_stack
+vendor/bin/volte_clientapi_ua
+vendor/bin/volte_rcs_ua
+vendor/lib64/libsec-ril.so
+vendor/lib64/libsecril-client.so
+vendor/lib64/libril_sem.so
+vendor/lib64/libmtkrillog.so
+vendor/lib64/libipsec_ims_shr.so
+
+# Audio HAL & Stereo Speaker Configs (keep stock tablet stereo policy)
+vendor/etc/audio_policy_configuration.xml
+vendor/etc/audio_policy_volumes.xml
+vendor/etc/audio_effects.xml
+
+# MediaTek Connectivity Kernel Modules (7 out-of-tree .ko modules)
+vendor/lib/modules/wmt_drv.ko
+vendor/lib/modules/wlan_drv_gen4m.ko
+vendor/lib/modules/wmt_chrdev_wifi.ko
+vendor/lib/modules/bt_drv_connac1x.ko
+vendor/lib/modules/gps_drv.ko
+vendor/lib/modules/fmradio_drv_mt6631.ko
+vendor/lib/modules/connfem.ko

@@ -1,0 +1,3 @@
+# SELinux file contexts for Samsung IMS daemon on gta7lite
+/system/bin/imsd                u:object_r:imsd_exec:s0
+/dev/socket/imsd                u:object_r:imsd_socket:s0

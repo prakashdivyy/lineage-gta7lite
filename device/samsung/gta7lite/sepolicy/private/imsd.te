@@ -1,0 +1,23 @@
+# SELinux policy for Samsung imsd <-> com.sec.imsservice <-> ISehChannel/imsd
+type imsd, domain, coredomain;
+type imsd_exec, system_file_type, exec_type, file_type;
+type imsd_socket, file_type;
+
+init_daemon_domain(imsd)
+
+# Allow imsd to create and listen on /dev/socket/imsd
+allow imsd imsd_socket:sock_file { create setattr unlink read write getattr };
+allow imsd socket_device:dir { write add_name remove_name search };
+
+# Allow imsd to talk over binder/hwbinder and netlink
+binder_use(imsd)
+allow imsd self:netlink_route_socket create_socket_perms_no_ioctl;
+allow imsd self:udp_socket create_socket_perms;
+allow imsd self:tcp_socket create_stream_socket_perms;
+allow imsd self:capability { net_admin net_raw net_bind_service };
+
+# Allow com.sec.imsservice (running as platform_app / system_app) to connect to imsd
+allow system_app imsd:unix_stream_socket connectto;
+allow system_app imsd_socket:sock_file { read write getattr };
+allow priv_app imsd:unix_stream_socket connectto;
+allow priv_app imsd_socket:sock_file { read write getattr };

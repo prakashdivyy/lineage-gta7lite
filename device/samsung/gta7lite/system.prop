@@ -1,0 +1,20 @@
+# System properties for SM-T225 (gta7lite) — LineageOS 21
+
+# Samsung IMS & VoLTE / SMS-over-IP
+persist.dbg.ims_volte_enable=1
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=0
+persist.dbg.wfc_avail_ovr=1
+persist.dbg.allow_ims_off=1
+persist.vendor.ims_support=1
+persist.vendor.mims_support=2
+persist.vendor.mtk_dynamic_ims_switch=1
+ro.vendor.md_auto_setup_ims=1
+
+# Display / Tablet
+ro.sf.lcd_density=213
+
+# Memory optimization for 3 GB RAM
+ro.lmk.use_psi=true
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""
+Applies Samsung Sem* IMS framework shims to LineageOS 21 frameworks/base.
+
+1. Copies the 8 Samsung Sem* Java shim classes into frameworks/base/core/java/
+2. Injects the 8 .sem*() wrapper methods into TelephonyManager.java and AudioManager.java
+   required by stock com.sec.imsservice (SM-T225 / T225XXSBEYE4).
+"""
+
+import os
+import shutil
+import sys
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SHIMS_SRC = os.path.join(SCRIPT_DIR, "samsung_shims")
+
+TELEPHONY_SNIPPET = """
+    // --- Samsung IMS (SM-T225 / gta7lite) Sem* compatibility shims ---
+    /** @hide */
+    public static String semGetTelephonyProperty(int phoneId, String property, String defaultVal) {
+        return getTelephonyProperty(phoneId, property, defaultVal);
+    }
+
+    /** @hide */
+    public ServiceState semGetServiceState(int phoneId) {
+        int[] subIds = SubscriptionManager.getSubId(phoneId);
+        if (subIds != null && subIds.length > 0) {
+            return createForSubscriptionId(subIds[0]).getServiceState();
+        }
+        return getServiceState();
+    }
+
+    /** @hide */
+    public int semGetDataState(int subId) {
+        return createForSubscriptionId(subId).getDataState();
+    }
+
+    /** @hide */
+    public int semGetDataServiceState(int subId) {
+        ServiceState ss = createForSubscriptionId(subId).getServiceState();
+        return ss != null ? ss.getDataRegistrationState() : ServiceState.STATE_OUT_OF_SERVICE;
+    }
+
+    /** @hide */
+    public boolean semIsVoNrEnabled() {
+        return false; // SM-T225 is 4G LTE only
+    }
+
+    /** @hide */
+    public boolean semIsVoNrEnabled(int phoneId) {
+        return false; // SM-T225 is 4G LTE only
+    }
+
+    /** @hide */
+    public void semSetNrMode(int phoneId, int mode) {
+        // No-op on 4G LTE device
+    }
+
+    /** @hide */
+    public int semGetNrMode(int phoneId) {
+        return 0; // 4G LTE only
+    }
+    // --- End Samsung IMS shims ---
+"""
+
+AUDIO_SNIPPET = """
+    // --- Samsung IMS (SM-T225 / gta7lite) Sem* compatibility shim ---
+    /** @hide */
+    public void semSetVolume(int streamType, int index, int flags, int device) {
+        setStreamVolume(streamType, index, flags);
+    }
+    // --- End Samsung IMS shim ---
+"""
+
+
+def inject_before_last_brace(filepath, marker, snippet):
+    with open(filepath, "r", encoding="utf-8") as f:
+        content = f.read()
+    if marker in content:
+        print(f"[SKIP] Already patched: {filepath}")
+        return
+    idx = content.rfind("}")
+    if idx == -1:
+        raise RuntimeError(f"Could not find closing brace in {filepath}")
+    patched = content[:idx] + snippet + "\n}\n"
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(patched)
+    print(f"[PATCHED] {filepath}")
+
+
+def main():
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <path-to-lineage-source-root>")
+        sys.exit(1)
+
+    lineage_root = os.path.abspath(sys.argv[1])
+    fw_base = os.path.join(lineage_root, "frameworks", "base")
+    java_dst = os.path.join(fw_base, "core", "java")
+
+    if not os.path.isdir(java_dst):
+        print(f"Error: {java_dst} not found. Sync lineage-21.0 first.")
+        sys.exit(1)
+
+    # 1. Copy Sem* shim Java sources
+    shutil.copytree(SHIMS_SRC, java_dst, dirs_exist_ok=True)
+    print(f"[COPIED] Samsung Sem* shim classes -> {java_dst}")
+
+    # 2. Patch TelephonyManager.java
+    tm_path = os.path.join(
+        fw_base, "telephony", "java", "android", "telephony", "TelephonyManager.java"
+    )
+    inject_before_last_brace(tm_path, "semGetTelephonyProperty(", TELEPHONY_SNIPPET)
+
+    # 3. Patch AudioManager.java
+    am_path = os.path.join(
+        fw_base, "media", "java", "android", "media", "AudioManager.java"
+    )
+    inject_before_last_brace(am_path, "semSetVolume(", AUDIO_SNIPPET)
+
+    print("Done applying Samsung IMS framework shims.")
+
+
+if __name__ == "__main__":
+    main()

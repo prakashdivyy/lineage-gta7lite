@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Local manifest for Samsung Galaxy Tab A7 Lite LTE (SM-T225 / gta7lite).
+    When building with build.sh, device/samsung/gta7lite is linked directly from this repo.
+    Once you publish your vendor/kernel repos on GitHub, uncomment and set your GitHub username:
+  -->
+  <!--
+  <project name="YOUR_GITHUB_USER/lineage-gta7lite" path="device/samsung/gta7lite" remote="github" revision="main" />
+  <project name="YOUR_GITHUB_USER/proprietary_vendor_samsung_gta7lite" path="vendor/samsung/gta7lite" remote="github" revision="main" />
+  -->
+</manifest>

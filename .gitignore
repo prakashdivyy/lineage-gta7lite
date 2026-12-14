@@ -1,0 +1,19 @@
+# Build outputs & large binaries
+out/
+*.img
+*.img.gz
+*.zip
+*.tar
+*.tar.md5
+*.lz4
+
+# Private per-device backups (never commit IMEI / EFS / NVRAM!)
+backup_partitions/
+device_dump/
+
+# OS & Editor
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/
