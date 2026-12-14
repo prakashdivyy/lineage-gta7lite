@@ -9,20 +9,7 @@ PRODUCT_PACKAGES += \
     imsd
 
 PRODUCT_COPY_FILES += \
-    vendor/samsung/gta7lite/proprietary/system/etc/audio_effects.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/audio_effects.conf \
-    vendor/samsung/gta7lite/proprietary/system/etc/audio_effects.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/audio_effects.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/audio_effects_common.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/audio_effects_common.conf \
-    vendor/samsung/gta7lite/proprietary/system/etc/audio_effects_model.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/audio_effects_model.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/default-permissions/default-permissions-com.samsung.android.setting.multisound.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/default-permissions/default-permissions-com.samsung.android.setting.multisound.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/init/audiomirroring.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/audiomirroring.rc \
-    vendor/samsung/gta7lite/proprietary/system/etc/init/audioserver.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/audioserver.rc \
     vendor/samsung/gta7lite/proprietary/system/etc/init/init.rilepdg.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.rilepdg.rc \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/SemAudioThumbnail_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/SemAudioThumbnail_library.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/privapp-permissions-com.samsung.android.audiomirroring.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.samsung.android.audiomirroring.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/privapp-permissions-com.samsung.android.secsoundpicker.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.samsung.android.secsoundpicker.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/privapp-permissions-com.samsung.android.setting.multisound.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.samsung.android.setting.multisound.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/privapp-permissions-com.sec.android.app.soundalive_U.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.sec.android.app.soundalive_U.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/public.libraries-audiomirroring.samsung.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-audiomirroring.samsung.txt \
     vendor/samsung/gta7lite/proprietary/system/lib/libsecril-client.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libsecril-client.so \
     vendor/samsung/gta7lite/proprietary/system/lib64/libaresdns.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libaresdns.so \
     vendor/samsung/gta7lite/proprietary/system/lib64/libresampler_ims.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libresampler_ims.so \
