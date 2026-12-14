@@ -67,6 +67,8 @@ export USE_CCACHE=1
 export CCACHE_EXEC=/usr/bin/ccache
 ccache -M 50G || true
 
+# AOSP build/envsetup.sh references unset variables (e.g. $TOP), so disable set -u
+set +u
 source build/envsetup.sh
 lunch lineage_gta7lite-userdebug
 mka bacon -j"$JOBS"
