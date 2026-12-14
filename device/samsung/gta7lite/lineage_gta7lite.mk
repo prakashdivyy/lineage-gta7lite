@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
-# Inherit common LineageOS tablet configuration
+# Inherit common LineageOS configuration (full telephony/SMS/dialer + tablet characteristics in device.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
-$(call inherit-product, vendor/lineage/config/common_full_tablet_lte.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit device configuration
 $(call inherit-product, device/samsung/gta7lite/device.mk)
