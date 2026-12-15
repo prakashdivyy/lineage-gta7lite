@@ -188,13 +188,10 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param/Volume_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/Volume_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param/Volume_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/Volume_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param/factory_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/factory_label.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param/user_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/user_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/AudioParamOptions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/AudioParamOptions.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/AudioParamOptions_vext.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/AudioParamOptions_vext.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/BtInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/BtInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/BtInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/BtInfo_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/CHN_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/CHN_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/FMVolUI_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/FMVolUI_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/FMVolUI_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/FMVolUI_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/CHC/FMVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/CHC/FMVol_AudioParam.xml \
@@ -302,7 +299,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/AudioParamOptions_vext.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/AudioParamOptions_vext.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/BtInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/BtInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/BtInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/BtInfo_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/EU_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/EU_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/FMVolUI_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/FMVolUI_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/FMVolUI_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/FMVolUI_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/EUR/FMVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/EUR/FMVol_AudioParam.xml \
@@ -418,7 +414,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/FM_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/FM_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/HpImpedance_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/HpImpedance_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/HpImpedance_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/HpImpedance_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/KR_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/KR_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/MicInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/MicInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/MicInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/MicInfo_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/KOR/PlaybackACF_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/KOR/PlaybackACF_AudioParam.xml \
@@ -526,7 +521,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/FM_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/FM_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/HpImpedance_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/HpImpedance_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/HpImpedance_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/HpImpedance_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/LA_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/LA_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/MicInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/MicInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/MicInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/MicInfo_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/LA/PlaybackACF_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/LA/PlaybackACF_AudioParam.xml \
@@ -634,7 +628,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/FM_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/FM_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/HpImpedance_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/HpImpedance_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/HpImpedance_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/HpImpedance_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/MEA_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/MEA_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/MicInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/MicInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/MicInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/MicInfo_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/MEA/PlaybackACF_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/MEA/PlaybackACF_AudioParam.xml \
@@ -744,7 +737,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/HpImpedance_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/HpImpedance_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/MicInfo_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/MicInfo_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/MicInfo_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/MicInfo_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/NA_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/NA_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/PlaybackACF_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/PlaybackACF_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/PlaybackACF_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/PlaybackACF_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/NA/PlaybackDRC_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/NA/PlaybackDRC_AudioParam.xml \
@@ -884,7 +876,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/RingbackVolUI_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/RingbackVolUI_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/RingbackVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/RingbackVol_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/RingbackVol_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/RingbackVol_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/SEA_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/SEA_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/SoundEnhancement_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/SoundEnhancement_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/SoundEnhancement_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/SoundEnhancement_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SEA/SpeechDMNR_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SEA/SpeechDMNR_AudioParam.xml \
@@ -992,7 +983,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/RingbackVolUI_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/RingbackVolUI_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/RingbackVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/RingbackVol_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/RingbackVol_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/RingbackVol_ParamUnitDesc.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/SWA_AW87519_label.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/SWA_AW87519_label.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/SoundEnhancement_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/SoundEnhancement_AudioParam.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/SoundEnhancement_ParamUnitDesc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/SoundEnhancement_ParamUnitDesc.xml \
     vendor/samsung/gta7lite/proprietary/vendor/etc/audio_param_huaqin/SWA/SpeechDMNR_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param_huaqin/SWA/SpeechDMNR_AudioParam.xml \
