@@ -5,9 +5,8 @@ type imsd_socket, file_type;
 
 init_daemon_domain(imsd)
 
-# Allow imsd to create and listen on /dev/socket/imsd
-allow imsd imsd_socket:sock_file { create setattr unlink read write getattr };
-allow imsd socket_device:dir { write add_name remove_name search };
+# init creates /dev/socket/imsd via `socket imsd stream 0660 system system` in imsd.rc
+allow imsd imsd_socket:sock_file { read write getattr };
 
 # Allow imsd to talk over binder/hwbinder and netlink
 binder_use(imsd)
