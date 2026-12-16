@@ -57,8 +57,23 @@ TELEPHONY_SNIPPET = """
     }
 
     /** @hide */
+    public void semSetNrMode(int phoneId, int mode, boolean isNr) {
+        // No-op on 4G LTE device
+    }
+
+    /** @hide */
     public int semGetNrMode(int phoneId) {
         return 0; // 4G LTE only
+    }
+
+    /** @hide */
+    public String getGroupIdLevel1(int subId) {
+        return createForSubscriptionId(subId).getGroupIdLevel1();
+    }
+
+    /** @hide */
+    public String getGroupIdLevel2(int subId) {
+        return "";
     }
     // --- End Samsung IMS shims ---
 """
