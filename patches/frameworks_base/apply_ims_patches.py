@@ -57,8 +57,8 @@ TELEPHONY_SNIPPET = """
     }
 
     /** @hide */
-    public void semSetNrMode(int phoneId, int mode, boolean isNr) {
-        // No-op on 4G LTE device
+    public boolean semSetNrMode(int phoneId, int mode, boolean isNr) {
+        return false; // No-op on 4G LTE device
     }
 
     /** @hide */
@@ -74,6 +74,11 @@ TELEPHONY_SNIPPET = """
     /** @hide */
     public String getGroupIdLevel2(int subId) {
         return "";
+    }
+
+    /** @hide */
+    public java.util.List<CellInfo> getAllCellInfoBySubId(int subId) {
+        return createForSubscriptionId(subId).getAllCellInfo();
     }
     // --- End Samsung IMS shims ---
 """
