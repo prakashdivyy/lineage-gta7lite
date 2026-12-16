@@ -66,6 +66,12 @@ rsync -a --delete "$REPO_ROOT/vendor/samsung/gta7lite/" vendor/samsung/gta7lite/
 # 3. Apply Samsung IMS Sem* framework shims
 python3 "$REPO_ROOT/patches/frameworks_base/apply_ims_patches.py" "$LINEAGE_DIR"
 
+# 3b. Remove duplicate iso9660/udf genfscon rules that clash with stock Samsung vendor_sepolicy.cil
+LINEAGE_GENFS="$LINEAGE_DIR/device/lineage/sepolicy/common/private/genfs_contexts"
+if [ -f "$LINEAGE_GENFS" ]; then
+    sed -i '/^genfscon iso9660 /d; /^genfscon udf /d' "$LINEAGE_GENFS"
+fi
+
 # 4. Build LineageOS 21 for gta7lite
 export USE_CCACHE=1
 export CCACHE_EXEC=/usr/bin/ccache
