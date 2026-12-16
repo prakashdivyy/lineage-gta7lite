@@ -132,6 +132,23 @@ def main():
     )
     inject_before_last_brace(am_path, "semSetVolume(", AUDIO_SNIPPET)
 
+    # 4. Allow Samsung shim packages on bootclasspath
+    allow_list = os.path.join(
+        lineage_root, "build", "soong", "scripts", "check_boot_jars", "package_allowed_list.txt"
+    )
+    if os.path.isfile(allow_list):
+        with open(allow_list, "r", encoding="utf-8") as f:
+            txt = f.read()
+        additions = [r"com\.samsung\.android\..*", r"com\.sec\.vsim\..*"]
+        missing = [p for p in additions if p not in txt]
+        if missing:
+            with open(allow_list, "a", encoding="utf-8") as f:
+                if not txt.endswith("\n"):
+                    f.write("\n")
+                for p in missing:
+                    f.write(p + "\n")
+            print(f"[PATCHED] {allow_list}")
+
     print("Done applying Samsung IMS framework shims.")
 
 
