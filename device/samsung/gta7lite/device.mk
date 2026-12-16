@@ -8,8 +8,9 @@ PRODUCT_CHARACTERISTICS := tablet
 PRODUCT_AAPT_CONFIG := normal large tvdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := tvdpi
 
-# Shipping API level & Dynamic Partitions
+# Shipping API level, VNDK v31 (for stock vendor), & Dynamic Partitions
 PRODUCT_SHIPPING_API_LEVEL := 30
+PRODUCT_EXTRA_VNDK_VERSIONS := 31
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Overlays (backlight scale, rounded corners, VoLTE / SMS-over-IMS)
