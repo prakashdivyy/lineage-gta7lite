@@ -72,6 +72,9 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 # VNDK / Treble (Stock T225XXSBEYE4 vendor is VNDK 31)
 BOARD_VNDK_VERSION := current
 PRODUCT_FULL_TREBLE_OVERRIDE := true
+DEVICE_MANIFEST_FILE := vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest.xml
+DEVICE_MANIFEST_FILE += $(wildcard vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/*.xml)
+DEVICE_MATRIX_FILE := vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/compatibility_matrix.xml
 
 # SELinux
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

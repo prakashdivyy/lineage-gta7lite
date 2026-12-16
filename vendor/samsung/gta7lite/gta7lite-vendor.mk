@@ -1195,31 +1195,3 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.nvram@1.0.so \
     vendor/samsung/gta7lite/proprietary/vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.mediatek.hardware.nvram@1.1.so \
     vendor/samsung/gta7lite/proprietary/vendor/lib64/vendor.samsung.hardware.thermal@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.samsung.hardware.thermal@1.0.so \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/compatibility_matrix.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/compatibility_matrix.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.dumpstate@1.1-service-lazy.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.dumpstate@1.1-service-lazy.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.health@2.1-samsung.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.health@2.1-samsung.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.usb@1.3-service.coral.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.usb@1.3-service.coral.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.hostapd.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.supplicant.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/engmode_manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/engmode_manifest.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/hyper-default-sec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/hyper-default-sec.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/lights-default-sec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/lights-default-sec.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.clearkey.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.clearkey.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/manifest_hwcomposer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_hwcomposer.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/power-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/power-default.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/sec_c2_manifest_default0_1_2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/sec_c2_manifest_default0_1_2.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vaultkeeper_manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vaultkeeper_manifest.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.mediatek.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.mediatek.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude_ship.mediatek.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude_ship.mediatek.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_1_30.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_1_30.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.security.widevine.keyprov-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.security.widevine.keyprov-service.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_1_30.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_1_30.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.tlc.iccc@1.0-manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.tlc.iccc@1.0-manifest.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.tlc.kg@1.1-manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.tlc.kg@1.1-manifest.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.vibrator-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.vibrator-default.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.wifi.hostapd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.wifi.hostapd.xml \
-    vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.wifi@2.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.samsung.hardware.wifi@2.0-service.xml
