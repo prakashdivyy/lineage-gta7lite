@@ -1200,4 +1200,5 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/gta7lite/proprietary/system/framework/rcsopenapi.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/rcsopenapi.jar \
     vendor/samsung/gta7lite/proprietary/system/framework/EpdgManager.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/EpdgManager.jar \
     vendor/samsung/gta7lite/proprietary/system/etc/permissions/rcsopenapi_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/rcsopenapi_library.xml \
-    vendor/samsung/gta7lite/proprietary/system/etc/permissions/EpdgManager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/EpdgManager_library.xml
+    vendor/samsung/gta7lite/proprietary/system/etc/permissions/EpdgManager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/EpdgManager_library.xml \
+    vendor/samsung/gta7lite/proprietary/system/lib64/libcurl.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libcurl.so
