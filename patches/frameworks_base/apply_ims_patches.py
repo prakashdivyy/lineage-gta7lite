@@ -101,9 +101,24 @@ def main():
         print(f"Error: {java_dst} not found. Sync lineage-21.0 first.")
         sys.exit(1)
 
-    # 1. Copy Sem* shim Java sources
-    shutil.copytree(SHIMS_SRC, java_dst, dirs_exist_ok=True)
-    print(f"[COPIED] Samsung Sem* shim classes -> {java_dst}")
+    # 1. Copy Sem* shim Java sources only if content changed (preserve mtimes for Ninja)
+    copied = 0
+    for dp, _, fns in os.walk(SHIMS_SRC):
+        for fn in fns:
+            src_f = os.path.join(dp, fn)
+            rel = os.path.relpath(src_f, SHIMS_SRC)
+            dst_f = os.path.join(java_dst, rel)
+            os.makedirs(os.path.dirname(dst_f), exist_ok=True)
+            with open(src_f, "rb") as f:
+                src_bytes = f.read()
+            if os.path.exists(dst_f):
+                with open(dst_f, "rb") as f:
+                    if f.read() == src_bytes:
+                        continue
+            with open(dst_f, "wb") as f:
+                f.write(src_bytes)
+            copied += 1
+    print(f"[COPIED] Updated {copied} Samsung Sem* shim file(s) -> {java_dst}")
 
     # 2. Patch TelephonyManager.java
     tm_path = os.path.join(

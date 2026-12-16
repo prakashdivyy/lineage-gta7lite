@@ -2,6 +2,7 @@ package android.os;
 
 import java.lang.reflect.Method;
 
+/** @hide */
 public class SemSystemProperties {
     private static Method getMethod;
     private static Method getDefMethod;
