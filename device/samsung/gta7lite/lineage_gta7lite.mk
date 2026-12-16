@@ -17,6 +17,6 @@ PRODUCT_MODEL := SM-T225
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="gta7liteeea-user 14 UP1A.231005.007 T225XXSBEYE4 release-keys"
+    PRIVATE_BUILD_DESC="gta7litexx-user 12 SP1A.210812.016 T225XXSBEYE4 release-keys"
 
-BUILD_FINGERPRINT := samsung/gta7liteeea/gta7lite:14/UP1A.231005.007/T225XXSBEYE4:user/release-keys
+BUILD_FINGERPRINT := samsung/gta7litexx/gta7lite:12/SP1A.210812.016/T225XXSBEYE4:user/release-keys
