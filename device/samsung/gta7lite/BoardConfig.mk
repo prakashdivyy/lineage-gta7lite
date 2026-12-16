@@ -75,6 +75,7 @@ PRODUCT_FULL_TREBLE_OVERRIDE := true
 DEVICE_MANIFEST_FILE := vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest.xml
 DEVICE_MANIFEST_FILE += $(wildcard vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/manifest/*.xml)
 DEVICE_MATRIX_FILE := vendor/samsung/gta7lite/proprietary/vendor/etc/vintf/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/vintf/framework_compatibility_matrix.xml
 
 # SELinux
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
