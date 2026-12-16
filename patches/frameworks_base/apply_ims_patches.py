@@ -98,6 +98,34 @@ BUILD_VERSION_SNIPPET = """
         public static final int SEM_INT = 3401;
 """
 
+SERVICESTATE_SNIPPET = """
+    // --- Samsung IMS (SM-T225 / gta7lite) compatibility shims ---
+    /** @hide */
+    public boolean isPsOnlyReg() {
+        return getDataRegState() == STATE_IN_SERVICE && getVoiceRegState() != STATE_IN_SERVICE;
+    }
+
+    /** @hide */
+    public int getMobileDataRegState() {
+        return getDataRegState();
+    }
+
+    /** @hide */
+    public int getSnapshotStatus() {
+        return 0;
+    }
+    // --- End Samsung IMS shims ---
+"""
+
+BARRINGINFO_SNIPPET = """
+    // --- Samsung IMS (SM-T225 / gta7lite) compatibility shim ---
+    /** @hide */
+    public CellIdentity getCellIdentity() {
+        return null;
+    }
+    // --- End Samsung IMS shim ---
+"""
+
 
 def inject_before_last_brace(filepath, marker, snippet):
     with open(filepath, "r", encoding="utf-8") as f:
@@ -170,6 +198,19 @@ def main():
                 with open(build_path, "w", encoding="utf-8") as f:
                     f.write(btxt)
                 print(f"[PATCHED] {build_path}")
+
+    # 3c. Patch ServiceState.java & BarringInfo.java
+    ss_path = os.path.join(
+        fw_base, "telephony", "java", "android", "telephony", "ServiceState.java"
+    )
+    if os.path.isfile(ss_path):
+        inject_before_last_brace(ss_path, "isPsOnlyReg(", SERVICESTATE_SNIPPET)
+
+    bi_path = os.path.join(
+        fw_base, "telephony", "java", "android", "telephony", "BarringInfo.java"
+    )
+    if os.path.isfile(bi_path):
+        inject_before_last_brace(bi_path, "getCellIdentity(", BARRINGINFO_SNIPPET)
 
     # 4. Allow Samsung shim packages on bootclasspath
     allow_list = os.path.join(

@@ -1,0 +1,5 @@
+<manifest version="1.0" type="framework">
+    <vendor-ndk>
+        <version>31</version>
+    </vendor-ndk>
+</manifest>
