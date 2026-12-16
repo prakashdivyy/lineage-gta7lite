@@ -20,3 +20,9 @@ allow system_app imsd:unix_stream_socket connectto;
 allow system_app imsd_socket:sock_file { read write getattr };
 allow priv_app imsd:unix_stream_socket connectto;
 allow priv_app imsd_socket:sock_file { read write getattr };
+
+# Allow com.sec.imsservice (system_app) to register and serve "ImsBase" and "secims"
+type secims_service, service_manager_type;
+allow system_app secims_service:service_manager { add find };
+allow radio secims_service:service_manager find;
+allow priv_app secims_service:service_manager find;

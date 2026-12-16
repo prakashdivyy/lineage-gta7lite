@@ -1,0 +1,2 @@
+ImsBase    u:object_r:secims_service:s0
+secims     u:object_r:secims_service:s0
