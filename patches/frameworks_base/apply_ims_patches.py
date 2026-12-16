@@ -73,6 +73,12 @@ AUDIO_SNIPPET = """
 """
 
 
+BUILD_VERSION_SNIPPET = """
+        /** @hide Samsung One UI SEM_INT compatibility shim */
+        public static final int SEM_INT = 3401;
+"""
+
+
 def inject_before_last_brace(filepath, marker, snippet):
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
@@ -131,6 +137,19 @@ def main():
         fw_base, "media", "java", "android", "media", "AudioManager.java"
     )
     inject_before_last_brace(am_path, "semSetVolume(", AUDIO_SNIPPET)
+
+    # 3b. Patch Build.java (VERSION.SEM_INT)
+    build_path = os.path.join(java_dst, "android", "os", "Build.java")
+    if os.path.isfile(build_path):
+        with open(build_path, "r", encoding="utf-8") as f:
+            btxt = f.read()
+        if "SEM_INT" not in btxt:
+            target = "public static class VERSION {"
+            if target in btxt:
+                btxt = btxt.replace(target, target + BUILD_VERSION_SNIPPET, 1)
+                with open(build_path, "w", encoding="utf-8") as f:
+                    f.write(btxt)
+                print(f"[PATCHED] {build_path}")
 
     # 4. Allow Samsung shim packages on bootclasspath
     allow_list = os.path.join(
