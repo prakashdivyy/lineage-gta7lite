@@ -60,6 +60,8 @@ BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_ODM := odm
+BOARD_USES_METADATA_PARTITION := true
+BOARD_ROOT_EXTRA_FOLDERS += prism optics
 
 # Verified Boot (AVB 2.0 — paired with vbmeta_disabled.tar on unlocked SM-T225)
 BOARD_AVB_ENABLE := true
