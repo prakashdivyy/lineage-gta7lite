@@ -18,8 +18,16 @@ TARGET_REL = os.path.join(
     "src", "java", "com", "android", "internal", "telephony", "gsm", "GsmSMSDispatcher.java"
 )
 
-OLD_COND = "if ((tracker.mImsRetry == 0 && !isIms()) || tracker.mUsesImsServiceForIms) {"
-NEW_COND = "if (true || (tracker.mImsRetry == 0 && !isIms()) || tracker.mUsesImsServiceForIms) {"
+CANDIDATES = [
+    (
+        "if (0 == tracker.mImsRetry && !isIms() || tracker.mUsesImsServiceForIms) {",
+        "if (true || 0 == tracker.mImsRetry && !isIms() || tracker.mUsesImsServiceForIms) {",
+    ),
+    (
+        "if ((tracker.mImsRetry == 0 && !isIms()) || tracker.mUsesImsServiceForIms) {",
+        "if (true || (tracker.mImsRetry == 0 && !isIms()) || tracker.mUsesImsServiceForIms) {",
+    ),
+]
 
 
 def main():
@@ -38,18 +46,21 @@ def main():
     with open(target, "r", encoding="utf-8") as f:
         src = f.read()
 
-    if NEW_COND in src:
-        print(f"Already patched: {target}")
-        return
+    for _, new_cond in CANDIDATES:
+        if new_cond in src:
+            print(f"Already patched: {target}")
+            return
 
-    if OLD_COND not in src:
-        print(f"ERROR: expected condition not found in {target}", file=sys.stderr)
-        sys.exit(1)
+    for old_cond, new_cond in CANDIDATES:
+        if old_cond in src:
+            patched = src.replace(old_cond, new_cond, 1)
+            with open(target, "w", encoding="utf-8") as f:
+                f.write(patched)
+            print(f"Patched {target}")
+            return
 
-    patched = src.replace(OLD_COND, NEW_COND, 1)
-    with open(target, "w", encoding="utf-8") as f:
-        f.write(patched)
-    print(f"Patched {target}")
+    print(f"ERROR: expected condition not found in {target}", file=sys.stderr)
+    sys.exit(1)
 
 
 if __name__ == "__main__":
