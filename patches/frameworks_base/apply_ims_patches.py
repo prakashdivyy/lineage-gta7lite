@@ -227,6 +227,49 @@ def main():
     if os.path.isfile(icp_path):
         inject_before_last_brace(icp_path, "setCallExtraStringArray(", IMSCALLPROFILE_SNIPPET)
 
+    # 3d. Patch SettingsProvider.java so Samsung IMS "package" column queries do not throw
+    sp_path = os.path.join(
+        fw_base,
+        "packages",
+        "SettingsProvider",
+        "src",
+        "com",
+        "android",
+        "providers",
+        "settings",
+        "SettingsProvider.java",
+    )
+    if os.path.isfile(sp_path):
+        with open(sp_path, "r", encoding="utf-8") as f:
+            sp_txt = f.read()
+        sp_changed = False
+        old_proj = "if (!ArrayUtils.contains(ALL_COLUMNS, column)) {"
+        new_proj = 'if (!ArrayUtils.contains(ALL_COLUMNS, column) && !"package".equals(column)) {'
+        if old_proj in sp_txt:
+            sp_txt = sp_txt.replace(old_proj, new_proj, 1)
+            sp_changed = True
+        old_case = (
+            "                case Settings.NameValueTable.IS_PRESERVED_IN_RESTORE -> {\n"
+            "                    values[i] = String.valueOf(setting.isValuePreservedInRestore());\n"
+            "                }"
+        )
+        new_case = (
+            old_case
+            + "\n"
+            + '                case "package" -> {\n'
+            + "                    values[i] = setting.getPackageName();\n"
+            + "                }"
+        )
+        if 'case "package" ->' not in sp_txt and old_case in sp_txt:
+            sp_txt = sp_txt.replace(old_case, new_case, 1)
+            sp_changed = True
+        if sp_changed:
+            with open(sp_path, "w", encoding="utf-8") as f:
+                f.write(sp_txt)
+            print(f"[PATCHED] {sp_path}")
+        else:
+            print(f"[SKIP] Already patched: {sp_path}")
+
     # 4. Allow Samsung shim packages on bootclasspath
     allow_list = os.path.join(
         lineage_root, "build", "soong", "scripts", "check_boot_jars", "package_allowed_list.txt"

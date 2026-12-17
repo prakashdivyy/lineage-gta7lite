@@ -40,3 +40,6 @@ type secims_service, service_manager_type;
 allow system_app secims_service:service_manager { add find };
 allow radio secims_service:service_manager find;
 allow priv_app secims_service:service_manager find;
+
+# Stock Samsung rild probes unlabelled props that fall back to default_prop; silence audit spam
+dontaudit rild default_prop:file { read open getattr map };

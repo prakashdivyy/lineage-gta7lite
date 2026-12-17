@@ -100,8 +100,9 @@ if [ -z "$RELEASE" ]; then
     RELEASE="$(basename "${first_rc%.*}")"
 fi
 
-echo "Using lunch combo: lineage_gta7lite-${RELEASE}-userdebug"
-lunch "lineage_gta7lite-${RELEASE}-userdebug"
+BUILD_VARIANT="${BUILD_VARIANT:-userdebug}"
+echo "Using lunch combo: lineage_gta7lite-${RELEASE}-${BUILD_VARIANT}"
+lunch "lineage_gta7lite-${RELEASE}-${BUILD_VARIANT}"
 mka bacon -j"$JOBS"
 
 echo "=== Build Complete ==="
