@@ -1,0 +1,8 @@
+service multiclient-daemon /system/bin/multiclientd -s 1
+    class main
+    disabled
+    user radio
+    group radio cache inet misc log readproc sdcard_rw
+
+on property:ril.halservice.registered.slot1=true
+    start multiclient-daemon

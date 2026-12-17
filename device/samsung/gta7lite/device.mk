@@ -20,6 +20,7 @@ DEVICE_PACKAGE_OVERLAYS += \
 # Init scripts (Samsung imsd native daemon), privapp-permissions, & prebuilt DTB
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/imsd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/imsd.rc \
+    $(LOCAL_PATH)/configs/init/multiclientd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/multiclientd.rc \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.sec.imsservice.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.sec.imsservice.xml \
     $(LOCAL_PATH)-kernel/dtb:dtb.img
 
@@ -33,7 +34,8 @@ PRODUCT_PACKAGES += \
 # Samsung IMS & Telephony Stack (Path A — prebuilt stock imsservice + imsd + shims)
 PRODUCT_PACKAGES += \
     imsservice \
-    imsd
+    imsd \
+    multiclientd
 
 # Inherit proprietary vendor blobs (populated via extract-files.sh)
 $(call inherit-product-if-exists, vendor/samsung/gta7lite/gta7lite-vendor.mk)

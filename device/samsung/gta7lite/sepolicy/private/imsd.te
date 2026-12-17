@@ -8,12 +8,23 @@ init_daemon_domain(imsd)
 # init creates /dev/socket/imsd via `socket imsd stream 0660 system system` in imsd.rc
 allow imsd imsd_socket:sock_file { read write getattr };
 
-# Allow imsd to talk over binder/hwbinder and netlink
+# Allow imsd/multiclientd to talk over binder/hwbinder and netlink
 binder_use(imsd)
+hwbinder_use(imsd)
+allow imsd rild:binder { call transfer };
+allow rild imsd:binder { call transfer };
+allow imsd rild:fd use;
+allow rild imsd:fd use;
+allow imsd hal_telephony_hwservice:hwservice_manager find;
+allow imsd system_app:dir { getattr search open read };
+allow imsd system_app:file { getattr open read };
+allow imsd priv_app:dir { getattr search open read };
+allow imsd priv_app:file { getattr open read };
 allow imsd self:netlink_route_socket create_socket_perms_no_ioctl;
 allow imsd self:key_socket create_socket_perms_no_ioctl;
 allow imsd self:udp_socket create_socket_perms;
 allow imsd self:tcp_socket create_stream_socket_perms;
+allow imsd self:unix_stream_socket create_stream_socket_perms;
 allow imsd self:capability { net_admin net_raw net_bind_service };
 
 # Allow com.sec.imsservice (running as platform_app / system_app) to connect to imsd

@@ -24,3 +24,13 @@ cc_prebuilt_binary {
         none: true,
     },
 }
+
+cc_prebuilt_binary {
+    name: "multiclientd",
+    owner: "samsung",
+    srcs: ["proprietary/system/bin/multiclientd"],
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
