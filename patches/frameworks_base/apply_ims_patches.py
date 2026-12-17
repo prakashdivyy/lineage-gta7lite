@@ -126,6 +126,15 @@ BARRINGINFO_SNIPPET = """
     // --- End Samsung IMS shim ---
 """
 
+IMSCALLPROFILE_SNIPPET = """
+    // --- Samsung IMS (SM-T225 / gta7lite) compatibility shim ---
+    /** @hide */
+    public void setCallExtraStringArray(String name, String[] value) {
+        getCallExtras().putStringArray(name, value);
+    }
+    // --- End Samsung IMS shim ---
+"""
+
 
 def inject_before_last_brace(filepath, marker, snippet):
     with open(filepath, "r", encoding="utf-8") as f:
@@ -211,6 +220,12 @@ def main():
     )
     if os.path.isfile(bi_path):
         inject_before_last_brace(bi_path, "getCellIdentity(", BARRINGINFO_SNIPPET)
+
+    icp_path = os.path.join(
+        fw_base, "telephony", "java", "android", "telephony", "ims", "ImsCallProfile.java"
+    )
+    if os.path.isfile(icp_path):
+        inject_before_last_brace(icp_path, "setCallExtraStringArray(", IMSCALLPROFILE_SNIPPET)
 
     # 4. Allow Samsung shim packages on bootclasspath
     allow_list = os.path.join(
