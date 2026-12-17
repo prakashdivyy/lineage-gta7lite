@@ -63,8 +63,9 @@ rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite/" device/samsung/gta7lite/
 rsync -a --delete "$REPO_ROOT/device/samsung/gta7lite-kernel/" device/samsung/gta7lite-kernel/
 rsync -a --delete "$REPO_ROOT/vendor/samsung/gta7lite/" vendor/samsung/gta7lite/
 
-# 3. Apply Samsung IMS Sem* framework shims
+# 3. Apply Samsung IMS Sem* framework shims & outgoing SMS fix
 python3 "$REPO_ROOT/patches/frameworks_base/apply_ims_patches.py" "$LINEAGE_DIR"
+python3 "$REPO_ROOT/patches/frameworks_opt_telephony/apply_sms_patches.py" "$LINEAGE_DIR"
 
 # 3b. Remove duplicate iso9660/udf genfscon rules that clash with stock Samsung vendor_sepolicy.cil
 LINEAGE_GENFS="$LINEAGE_DIR/device/lineage/sepolicy/common/private/genfs_contexts"

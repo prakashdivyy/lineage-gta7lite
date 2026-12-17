@@ -7,7 +7,7 @@ When ImsService does not advertise CAPABILITY_TYPE_SMS (mUsesImsServiceForIms ==
 GsmSMSDispatcher.sendSms() must fall back to mCi.sendSMS() instead of mCi.sendImsGsmSms().
 
 Usage:
-    python3 apply_sms_patches.py /path/to/frameworks/opt/telephony
+    python3 apply_sms_patches.py /path/to/lineage-root-or-frameworks-opt-telephony
 """
 
 import os
@@ -24,12 +24,15 @@ NEW_COND = "if (true || (tracker.mImsRetry == 0 && !isIms()) || tracker.mUsesIms
 
 def main():
     if len(sys.argv) != 2:
-        print(f"Usage: {sys.argv[0]} /path/to/frameworks/opt/telephony", file=sys.stderr)
+        print(f"Usage: {sys.argv[0]} /path/to/lineage-root-or-frameworks-opt-telephony", file=sys.stderr)
         sys.exit(1)
 
-    target = os.path.join(sys.argv[1], TARGET_REL)
+    base = sys.argv[1]
+    target = os.path.join(base, TARGET_REL)
     if not os.path.isfile(target):
-        print(f"ERROR: {target} not found", file=sys.stderr)
+        target = os.path.join(base, "frameworks", "opt", "telephony", TARGET_REL)
+    if not os.path.isfile(target):
+        print(f"ERROR: GsmSMSDispatcher.java not found under {base}", file=sys.stderr)
         sys.exit(1)
 
     with open(target, "r", encoding="utf-8") as f:
