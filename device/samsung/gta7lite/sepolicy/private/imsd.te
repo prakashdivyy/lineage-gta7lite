@@ -11,6 +11,7 @@ allow imsd imsd_socket:sock_file { read write getattr };
 # Allow imsd to talk over binder/hwbinder and netlink
 binder_use(imsd)
 allow imsd self:netlink_route_socket create_socket_perms_no_ioctl;
+allow imsd self:key_socket create_socket_perms_no_ioctl;
 allow imsd self:udp_socket create_socket_perms;
 allow imsd self:tcp_socket create_stream_socket_perms;
 allow imsd self:capability { net_admin net_raw net_bind_service };
