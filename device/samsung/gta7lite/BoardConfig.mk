@@ -64,6 +64,7 @@ TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_ODM := odm
 BOARD_USES_METADATA_PARTITION := true
 BOARD_ROOT_EXTRA_FOLDERS += prism optics
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 
 # Verified Boot (AVB 2.0 — paired with vbmeta_disabled.tar on unlocked SM-T225)
 BOARD_AVB_ENABLE := true

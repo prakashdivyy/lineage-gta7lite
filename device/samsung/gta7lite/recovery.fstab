@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Recovery fstab for Samsung Galaxy Tab A7 Lite LTE (SM-T225 / gta7lite)
+
+#<src>                                              <mnt_point>    <type> <mnt_flags and options>                  <fs_mgr_flags>
+system                                              /system        ext4   ro                                       wait,logical,first_stage_mount
+system_ext                                          /system_ext    ext4   ro                                       wait,logical,first_stage_mount
+vendor                                              /vendor        ext4   ro                                       wait,logical,first_stage_mount
+product                                             /product       ext4   ro                                       wait,logical,first_stage_mount
+odm                                                 /odm           ext4   ro                                       wait,logical,first_stage_mount
+
+/dev/block/platform/bootdevice/by-name/md_udc       /metadata      ext4   noatime,nosuid,nodev,discard             wait,check,formattable,first_stage_mount
+/dev/block/platform/bootdevice/by-name/userdata     /data          f2fs   noatime,nosuid,nodev,discard,inlinecrypt wait,check,formattable,quota,reservedsize=128M,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+/dev/block/platform/bootdevice/by-name/cache        /cache         ext4   noatime,nosuid,nodev,discard             wait,check,formattable
+
+/dev/block/platform/bootdevice/by-name/boot         /boot          emmc   defaults                                 recoveryonly
+/dev/block/platform/bootdevice/by-name/recovery     /recovery      emmc   defaults                                 recoveryonly
+/dev/block/platform/bootdevice/by-name/dtbo         /dtbo          emmc   defaults                                 recoveryonly
+/dev/block/platform/bootdevice/by-name/misc         /misc          emmc   defaults                                 defaults
+/dev/block/platform/bootdevice/by-name/vbmeta       /vbmeta        emmc   defaults                                 recoveryonly
+/dev/block/platform/bootdevice/by-name/vbmeta_system /vbmeta_system emmc  defaults                                 recoveryonly
+/dev/block/platform/bootdevice/by-name/vbmeta_vendor /vbmeta_vendor emmc  defaults                                 recoveryonly
