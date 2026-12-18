@@ -1,4 +1,6 @@
-# SELinux file contexts for Samsung IMS daemon on gta7lite
+# SELinux file contexts for Samsung IMS daemon and root mountpoints on gta7lite
 /system/bin/imsd                u:object_r:imsd_exec:s0
 /system/bin/multiclientd        u:object_r:imsd_exec:s0
 /dev/socket/imsd                u:object_r:imsd_socket:s0
+/optics(/.*)?                   u:object_r:rootfs:s0
+/prism(/.*)?                    u:object_r:rootfs:s0
