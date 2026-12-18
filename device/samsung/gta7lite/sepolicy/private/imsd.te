@@ -11,11 +11,7 @@ allow imsd imsd_socket:sock_file { read write getattr };
 # Allow imsd/multiclientd to talk over binder/hwbinder and netlink
 binder_use(imsd)
 hwbinder_use(imsd)
-allow imsd rild:binder { call transfer };
-allow rild imsd:binder { call transfer };
-allow imsd rild:fd use;
-allow rild imsd:fd use;
-allow imsd hal_telephony_hwservice:hwservice_manager find;
+hal_client_domain(imsd, hal_telephony)
 allow imsd system_app:dir { getattr search open read };
 allow imsd system_app:file { getattr open read };
 allow imsd priv_app:dir { getattr search open read };
@@ -27,13 +23,13 @@ allow imsd self:tcp_socket create_stream_socket_perms;
 allow imsd self:unix_stream_socket create_stream_socket_perms;
 allow imsd self:capability { net_admin net_raw net_bind_service };
 
-# Allow com.sec.imsservice (running as platform_app / system_app) to connect to imsd
+# Allow com.sec.imsservice (running as platform_app / system_app) to connect to imsd and rild
 allow system_app imsd:unix_stream_socket connectto;
 allow system_app imsd_socket:sock_file { read write getattr };
 allow priv_app imsd:unix_stream_socket connectto;
 allow priv_app imsd_socket:sock_file { read write getattr };
-allow system_app rild:unix_stream_socket connectto;
-allow priv_app rild:unix_stream_socket connectto;
+allow system_app hal_telephony_server:unix_stream_socket connectto;
+allow priv_app hal_telephony_server:unix_stream_socket connectto;
 
 # Allow com.sec.imsservice (system_app) to register and serve "ImsBase" and "secims"
 type secims_service, service_manager_type;
@@ -42,4 +38,4 @@ allow radio secims_service:service_manager find;
 allow priv_app secims_service:service_manager find;
 
 # Stock Samsung rild probes unlabelled props that fall back to default_prop; silence audit spam
-dontaudit rild default_prop:file { read open getattr map };
+dontaudit hal_telephony_server default_prop:file { read open getattr map };
