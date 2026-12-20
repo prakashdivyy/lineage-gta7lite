@@ -4,3 +4,7 @@ service imsd /system/bin/imsd
     user system
     group system radio net_raw inet net_admin
     capabilities NET_RAW NET_ADMIN
+
+# Disable serial console service even on userdebug builds (Samsung LK always passes console=ttyS0)
+on property:init.svc.console=running
+    stop console
