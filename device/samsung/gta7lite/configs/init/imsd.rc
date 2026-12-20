@@ -8,3 +8,8 @@ service imsd /system/bin/imsd
 # Disable serial console service even on userdebug builds (Samsung LK always passes console=ttyS0)
 on property:init.svc.console=running
     stop console
+
+# Override stock /vendor/build.prop defaults on clean installs
+on boot
+    setprop persist.vendor.mims_support 1
+    setprop persist.log.tag.mtkpower@impl S
