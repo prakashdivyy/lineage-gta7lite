@@ -57,16 +57,17 @@ AOSP/LineageOS 21 requires a **Linux x86_64** build machine (~350 GB disk, 16–
 3. **Useful build environment flags:**
    * `SKIP_SYNC=1 ./build.sh` — skip `repo sync` for fast incremental rebuilds.
    * `BUILD_VARIANT=user ./build.sh` — build a `user` image instead of `userdebug`.
+   * `BUILD_TARGET=bacon ./build.sh` — build a full OTA zip (default is `systemimage systemextimage productimage`).
    * `JOBS=4 ./build.sh` — override parallel compile jobs.
 
 ## Flashing
-`mka bacon` outputs both a flashable zip (`lineage-21.0-*-UNOFFICIAL-gta7lite.zip`) and individual partition images (`system.img`, `system_ext.img`, `product.img`, `vendor.img`, `odm.img`, `boot.img`) in `out/target/product/gta7lite/`:
+`SM-T225` runs LineageOS `system`, `system_ext`, and `product` on top of **stock Samsung `boot.img`, `vendor`, and `odm`** (with `vbmeta_disabled.tar` flashed for AVB bypass). Do **not** overwrite stock `boot`, `vendor`, or `odm` during updates, as doing so can break Samsung LK boot or TEEgris `/data` decryption.
 
-* **Full install / update (TWRP):** Sideload `lineage-21.0-*-UNOFFICIAL-gta7lite.zip` in TWRP (with `vbmeta_disabled.tar` flashed for AVB bypass).
-* **Fast incremental flash (`fastbootd`):** Flash the updated dynamic partitions directly (include `vendor.img` when vendor configs like `audio_policy_configuration.xml` change):
-  ```bash
-  fastboot flash system system.img
-  fastboot flash system_ext system_ext.img
-  fastboot flash product product.img
-  fastboot flash vendor vendor.img
-  ```
+Boot into **TWRP → Reboot → Fastboot (`fastbootd`)** and flash only the 3 dynamic OS partitions from `out/target/product/gta7lite/`:
+```bash
+fastboot flash system system.img
+fastboot flash system_ext system_ext.img
+fastboot flash product product.img
+fastboot reboot
+```
+*(For a first-time install from stock One UI, run **Wipe → Format Data → `yes`** in TWRP before rebooting. Subsequent LineageOS 21 updates can be dirty-flashed without wiping `/data`.)*

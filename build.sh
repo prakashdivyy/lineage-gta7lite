@@ -101,9 +101,20 @@ if [ -z "$RELEASE" ]; then
 fi
 
 BUILD_VARIANT="${BUILD_VARIANT:-userdebug}"
+BUILD_TARGET="${BUILD_TARGET:-systemimage systemextimage productimage}"
+
+# Prevent stale /system_ext symlink loops from earlier incremental builds
+OUT_DIR="$LINEAGE_DIR/out/target/product/gta7lite"
+[ -L "$OUT_DIR/root/system_ext" ] && rm -f "$OUT_DIR/root/system_ext"
+if [ -d "$OUT_DIR/system/system_ext" ] && [ ! -L "$OUT_DIR/system/system_ext" ]; then
+    rm -rf "$OUT_DIR/system/system_ext"
+fi
+
 echo "Using lunch combo: lineage_gta7lite-${RELEASE}-${BUILD_VARIANT}"
+echo "Build target(s):   ${BUILD_TARGET}"
 lunch "lineage_gta7lite-${RELEASE}-${BUILD_VARIANT}"
-mka bacon -j"$JOBS"
+# shellcheck disable=SC2086
+mka ${BUILD_TARGET} -j"$JOBS"
 
 echo "=== Build Complete ==="
-ls -lh "$LINEAGE_DIR/out/target/product/gta7lite/"*.zip "$LINEAGE_DIR/out/target/product/gta7lite/system.img" 2>/dev/null || true
+ls -lh "$OUT_DIR/system.img" "$OUT_DIR/system_ext.img" "$OUT_DIR/product.img" "$OUT_DIR/"*.zip 2>/dev/null || true
