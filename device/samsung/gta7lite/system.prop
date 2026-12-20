@@ -14,10 +14,15 @@ ro.vendor.md_auto_setup_ims=1
 # Silence noisy MediaTek PowerHAL unsupported mode warnings
 persist.log.tag.mtkpower@impl=S
 
-# Display / Tablet
+# Display / Tablet / PowerVR GE8320 UI smoothness
 ro.sf.lcd_density=213
+debug.hwui.renderer=skiagl
+debug.sf.latch_unsignaled=1
+ro.surface_flinger.supports_background_blur=0
+persist.sys.sf.disable_blurs=1
 
-# Memory optimization for 3 GB RAM
+# Memory optimization for 3 GB RAM (match stock One UI 192m heap growth limit)
+dalvik.vm.heapgrowthlimit=192m
 ro.lmk.use_psi=true
 ro.lmk.psi_partial_stall_ms=70
 ro.lmk.psi_complete_stall_ms=700
