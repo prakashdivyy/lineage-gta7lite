@@ -61,13 +61,21 @@ AOSP/LineageOS 21 requires a **Linux x86_64** build machine (~350 GB disk, 16–
    * `JOBS=4 ./build.sh` — override parallel compile jobs.
 
 ## Flashing
-`SM-T225` runs LineageOS `system`, `system_ext`, and `product` on top of **stock Samsung `boot.img`, `vendor`, and `odm`** (with `vbmeta_disabled.tar` flashed for AVB bypass). Do **not** overwrite stock `boot`, `vendor`, or `odm` during updates, as doing so can break Samsung LK boot or TEEgris `/data` decryption.
+`SM-T225` runs LineageOS `system`, `system_ext`, and `product` on top of **stock Samsung `boot.img`, `vendor`, and `odm`** (with `vbmeta_disabled.tar` flashed for AVB bypass). Do **not** overwrite stock `boot`, `vendor`, or `odm` partitions wholesale, as doing so can break Samsung LK boot or TEEgris `/data` decryption.
 
-Boot into **TWRP → Reboot → Fastboot (`fastbootd`)** and flash only the 3 dynamic OS partitions from `out/target/product/gta7lite/`:
+### 1. Flash Dynamic OS Partitions (`fastbootd`)
+Boot into **TWRP → Reboot → Fastboot (`fastbootd`)** and flash the 3 dynamic OS partitions from `out/target/product/gta7lite/`:
 ```bash
 fastboot flash system system.img
 fastboot flash system_ext system_ext.img
 fastboot flash product product.img
-fastboot reboot
 ```
-*(For a first-time install from stock One UI, run **Wipe → Format Data → `yes`** in TWRP before rebooting. Subsequent LineageOS 21 updates can be dirty-flashed without wiping `/data`.)*
+*(For a first-time install from stock One UI, return to TWRP and run **Wipe → Format Data → `yes`** before rebooting. Subsequent LineageOS 21 updates can be dirty-flashed without wiping `/data`.)*
+
+### 2. One-Time Stock `/vendor` Patches (in TWRP)
+When starting from stock Samsung `vendor`, apply these 3 one-time tweaks in TWRP (they persist across all future `system`/`system_ext`/`product` updates):
+1. **Incoming SMS (`libsec-ril.so`):** Copy `vendor/samsung/gta7lite/proprietary/vendor/lib64/libsec-ril.so` → `/vendor/lib64/libsec-ril.so` (`0644`, `u:object_r:vendor_file:s0`).
+2. **Bluetooth A2DP audio (`audio.bluetooth.default.so`):** Build with `BUILD_TARGET="systemimage systemextimage productimage audio.bluetooth.default"` and copy `out/target/product/gta7lite/vendor/lib/hw/audio.bluetooth.default.so` → `/vendor/lib/hw/audio.bluetooth.default.so` (`0644`, `u:object_r:vendor_file:s0`).
+3. **Keep TWRP installed:** Remove `/vendor/bin/install-recovery.sh`, `/vendor/recovery-from-boot.p`, and `/vendor/etc/init/vendor_flash_recovery.rc` so stock vendor does not overwrite TWRP on boot.
+
+Then reboot into LineageOS (`fastboot reboot` or **TWRP → Reboot System**).

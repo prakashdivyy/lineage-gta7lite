@@ -101,7 +101,7 @@ if [ -z "$RELEASE" ]; then
 fi
 
 BUILD_VARIANT="${BUILD_VARIANT:-user}"
-BUILD_TARGET="${BUILD_TARGET:-systemimage systemextimage productimage}"
+BUILD_TARGET="${BUILD_TARGET:-systemimage systemextimage productimage audio.bluetooth.default}"
 
 # Prevent stale /system_ext symlink loops from earlier incremental builds
 OUT_DIR="$LINEAGE_DIR/out/target/product/gta7lite"
