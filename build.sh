@@ -100,7 +100,7 @@ if [ -z "$RELEASE" ]; then
     RELEASE="$(basename "${first_rc%.*}")"
 fi
 
-BUILD_VARIANT="${BUILD_VARIANT:-userdebug}"
+BUILD_VARIANT="${BUILD_VARIANT:-user}"
 BUILD_TARGET="${BUILD_TARGET:-systemimage systemextimage productimage}"
 
 # Prevent stale /system_ext symlink loops from earlier incremental builds

@@ -34,6 +34,8 @@ docker run -it --rm \
     -e LINEAGE_DIR=/src \
     -e SYNC_JOBS="${SYNC_JOBS:-8}" \
     -e SKIP_SYNC="${SKIP_SYNC:-0}" \
+    ${BUILD_VARIANT:+-e BUILD_VARIANT="$BUILD_VARIANT"} \
+    ${BUILD_TARGET:+-e BUILD_TARGET="$BUILD_TARGET"} \
     ${JOBS:+-e JOBS="$JOBS"} \
     ${_JAVA_OPTIONS:+-e _JAVA_OPTIONS="$_JAVA_OPTIONS"} \
     "$IMAGE_NAME" \

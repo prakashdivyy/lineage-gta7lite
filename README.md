@@ -56,7 +56,7 @@ AOSP/LineageOS 21 requires a **Linux x86_64** build machine (~350 GB disk, 16–
    ```
 3. **Useful build environment flags:**
    * `SKIP_SYNC=1 ./build.sh` — skip `repo sync` for fast incremental rebuilds.
-   * `BUILD_VARIANT=user ./build.sh` — build a `user` image instead of `userdebug`.
+   * `BUILD_VARIANT=userdebug ./build.sh` — build a `userdebug` image for debugging (default is `user`, which disables `ro.debuggable` and the serial console notification).
    * `BUILD_TARGET=bacon ./build.sh` — build a full OTA zip (default is `systemimage systemextimage productimage`).
    * `JOBS=4 ./build.sh` — override parallel compile jobs.
 
