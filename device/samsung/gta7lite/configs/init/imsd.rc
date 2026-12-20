@@ -9,7 +9,10 @@ service imsd /system/bin/imsd
 on property:init.svc.console=running
     stop console
 
-# Override stock /vendor/build.prop defaults on clean installs
+# Override stock /vendor/build.prop defaults and tune ZRAM/eMMC on boot
 on boot
     setprop persist.vendor.mims_support 1
     setprop persist.log.tag.mtkpower@impl S
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
