@@ -10,6 +10,9 @@
     <!-- Rounded corners (verified from dumpsys display: radius = 23px) -->
     <dimen name="rounded_corner_radius">23px</dimen>
 
+    <!-- 3.5mm headphone jack reports via /dev/input ("mt-snd-card Headset Jack" SW_HEADPHONE_INSERT) -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
     <!-- Enable Telephony, Voice Calls, SMS, VoLTE & VoWiFi on SM-T225 LTE -->
     <bool name="config_voice_capable">true</bool>
     <bool name="config_sms_capable">true</bool>
