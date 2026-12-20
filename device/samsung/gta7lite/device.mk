@@ -24,13 +24,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.sec.imsservice.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.sec.imsservice.xml \
     $(LOCAL_PATH)-kernel/dtb:dtb.img
 
-# Audio (use stock vendor stereo audio policy — do not override with phone mono routing)
+# Audio (stock /vendor provides audio HALs; only build AOSP audio.bluetooth.default for BT A2DP)
 PRODUCT_PACKAGES += \
-    android.hardware.audio@6.0-impl \
-    android.hardware.audio.effect@6.0-impl \
-    audio.bluetooth.default \
-    audio.r_submix.default \
-    audio.usb.default
+    audio.bluetooth.default
 
 # Samsung IMS & Telephony Stack (Path A — prebuilt stock imsservice + imsd + shims)
 PRODUCT_PACKAGES += \
