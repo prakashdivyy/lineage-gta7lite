@@ -9,6 +9,10 @@ service imsd /system/bin/imsd
 on property:init.svc.console=running
     stop console
 
+# Start AOSP charger daemon in power-off charging mode (replaces missing Samsung /system/bin/lpm)
+on charger
+    class_start charger
+
 # Override stock /vendor/build.prop defaults and tune ZRAM/eMMC on boot
 on boot
     setprop persist.vendor.mims_support 1

@@ -26,6 +26,9 @@ TARGET_NO_BOOTLOADER := true
 # Display (800x1340, 60Hz, tvdpi)
 TARGET_SCREEN_DENSITY := 213
 
+# Offline charging (enable suspend so power-off charging turns off LCD/CPU and charges cleanly)
+BOARD_CHARGER_ENABLE_SUSPEND := true
+
 # Kernel (Prebuilt Linux 4.19.191 from stock T225XXSBEYE4)
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048

@@ -120,4 +120,4 @@ lunch "lineage_gta7lite-${RELEASE}-${BUILD_VARIANT}"
 mka ${BUILD_TARGET} -j"$JOBS"
 
 echo "=== Build Complete ==="
-ls -lh "$OUT_DIR/system.img" "$OUT_DIR/system_ext.img" "$OUT_DIR/product.img" "$OUT_DIR/"*.zip 2>/dev/null || true
+ls -lh "$OUT_DIR/system.img" "$OUT_DIR/system_ext.img" "$OUT_DIR/product.img" "$OUT_DIR/vendor/lib/hw/audio.bluetooth.default.so" "$OUT_DIR/"*.zip 2>/dev/null || true
