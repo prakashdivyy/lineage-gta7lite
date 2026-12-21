@@ -8,12 +8,11 @@ set -euo pipefail
 #   3. Removes stock install-recovery.sh / recovery-from-boot.p / vendor_flash_recovery.rc (keeps TWRP)
 #
 # Usage:
-#   ./patch-stock-vendor.sh [path-to-built-vendor-lib-dir]
-#   Example: ./patch-stock-vendor.sh ~/lineage-21/out/target/product/gta7lite/vendor/lib
+#   ./patch-stock-vendor.sh [optional-override-vendor-lib-dir]
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RIL_SRC="$REPO_ROOT/vendor/samsung/gta7lite/proprietary/vendor/lib64/libsec-ril.so"
-BT_LIB_DIR="${1:-}"
+BT_LIB_DIR="${1:-$REPO_ROOT/vendor/samsung/gta7lite/prebuilt_bt_audio}"
 
 BT_DEPS=(
     libbluetooth_audio_session_aidl.so

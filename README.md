@@ -75,7 +75,7 @@ fastboot flash product product.img
 ### 2. One-Time Stock `/vendor` Patches (in TWRP)
 When starting from stock Samsung `vendor`, boot into TWRP and run the helper script once (persists across all future `system`/`system_ext`/`product` updates):
 ```bash
-./patch-stock-vendor.sh /path/to/out/target/product/gta7lite/vendor/lib
+./patch-stock-vendor.sh
 ```
 This leaves the rest of stock `/vendor` untouched and applies only:
 1. **Incoming SMS (`libsec-ril.so`):** Copies `vendor/samsung/gta7lite/proprietary/vendor/lib64/libsec-ril.so` → `/vendor/lib64/libsec-ril.so`.
