@@ -23,6 +23,7 @@ BT_DEPS=(
     android.hardware.common.fmq-V1-ndk.so
     android.media.audio.common.types-V3-ndk.so
     libflatbuffers-cpp.so
+    libfmq.so
     server_configurable_flags.so
 )
 
