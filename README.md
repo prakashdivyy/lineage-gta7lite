@@ -73,9 +73,13 @@ fastboot flash product product.img
 *(For a first-time install from stock One UI, return to TWRP and run **Wipe → Format Data → `yes`** before rebooting. Subsequent LineageOS 21 updates can be dirty-flashed without wiping `/data`.)*
 
 ### 2. One-Time Stock `/vendor` Patches (in TWRP)
-When starting from stock Samsung `vendor`, apply these 3 one-time tweaks in TWRP (they persist across all future `system`/`system_ext`/`product` updates):
-1. **Incoming SMS (`libsec-ril.so`):** Copy `vendor/samsung/gta7lite/proprietary/vendor/lib64/libsec-ril.so` → `/vendor/lib64/libsec-ril.so` (`0644`, `u:object_r:vendor_file:s0`).
-2. **Bluetooth A2DP audio (`audio.bluetooth.default.so`):** Build with `BUILD_TARGET="systemimage systemextimage productimage audio.bluetooth.default"` and copy `out/target/product/gta7lite/vendor/lib/hw/audio.bluetooth.default.so` → `/vendor/lib/hw/audio.bluetooth.default.so` (`0644`, `u:object_r:vendor_file:s0`).
-3. **Keep TWRP installed:** Remove `/vendor/bin/install-recovery.sh`, `/vendor/recovery-from-boot.p`, and `/vendor/etc/init/vendor_flash_recovery.rc` so stock vendor does not overwrite TWRP on boot.
+When starting from stock Samsung `vendor`, boot into TWRP and run the helper script once (persists across all future `system`/`system_ext`/`product` updates):
+```bash
+./patch-stock-vendor.sh /path/to/out/target/product/gta7lite/vendor/lib
+```
+This leaves the rest of stock `/vendor` untouched and applies only:
+1. **Incoming SMS (`libsec-ril.so`):** Copies `vendor/samsung/gta7lite/proprietary/vendor/lib64/libsec-ril.so` → `/vendor/lib64/libsec-ril.so`.
+2. **Bluetooth A2DP audio (`audio.bluetooth.default.so`):** Copies AOSP `audio.bluetooth.default.so` + its 8 AIDL deps into `/vendor/lib/hw/` and `/vendor/lib/`.
+3. **Keep TWRP installed:** Removes `/vendor/bin/install-recovery.sh`, `/vendor/recovery-from-boot.p`, and `/vendor/etc/init/vendor_flash_recovery.rc`.
 
 Then reboot into LineageOS (`fastboot reboot` or **TWRP → Reboot System**).
