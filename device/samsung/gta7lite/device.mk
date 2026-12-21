@@ -27,6 +27,7 @@ PRODUCT_COPY_FILES += \
 # Audio (stock /vendor provides audio HALs; only build AOSP audio.bluetooth.default for BT A2DP)
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
+    charger \
     charger_res_images
 
 # Samsung IMS & Telephony Stack (Path A — prebuilt stock imsservice + imsd + shims)

@@ -13,6 +13,15 @@ on property:init.svc.console=running
 on charger
     class_start charger
 
+service charger /system/bin/charger
+    class charger
+    critical
+    seclabel u:r:charger:s0
+    user system
+    group system graphics input wakelock
+    capabilities SYS_BOOT
+    file /dev/kmsg w
+
 # Override stock /vendor/build.prop defaults and tune ZRAM/eMMC on boot
 on boot
     setprop persist.vendor.mims_support 1
