@@ -50,14 +50,26 @@ if [ -n "$BT_LIB_DIR" ]; then
         echo "ERROR: audio.bluetooth.default.so not found under $BT_LIB_DIR" >&2
         exit 1
     fi
-    echo "[2/3] Pushing AOSP audio.bluetooth.default.so and 8 dependencies..."
+    echo "[2/3] Pushing AOSP audio.bluetooth.default.so and dependencies..."
     adb push "$BT_HAL" /tmp/vendor_patch/hw/audio.bluetooth.default.so
     for dep in "${BT_DEPS[@]}"; do
         if [ ! -f "$BT_LIB_DIR/$dep" ]; then
             echo "ERROR: Missing dependency $BT_LIB_DIR/$dep" >&2
             exit 1
         fi
-        adb push "$BT_LIB_DIR/$dep" "/tmp/vendor_patch/lib/$dep"
+        if [ "$dep" = "server_configurable_flags.so" ]; then
+            # Isolate VNDK-34 libbase.so as libbs34.so so stock VNDK-31 vendor HALs stay untouched
+            if [ ! -f "$BT_LIB_DIR/libbase.so" ]; then
+                echo "ERROR: Missing dependency $BT_LIB_DIR/libbase.so" >&2
+                exit 1
+            fi
+            python3 -c "import sys; d=open(sys.argv[1],'rb').read(); assert b'libbase.so\x00' in d; open(sys.argv[2],'wb').write(d.replace(b'libbase.so\x00', b'libbs34.so\x00'))" "$BT_LIB_DIR/$dep" /tmp/server_configurable_flags_patched.so
+            adb push /tmp/server_configurable_flags_patched.so "/tmp/vendor_patch/lib/$dep"
+            adb push "$BT_LIB_DIR/libbase.so" "/tmp/vendor_patch/lib/libbs34.so"
+            rm -f /tmp/server_configurable_flags_patched.so
+        else
+            adb push "$BT_LIB_DIR/$dep" "/tmp/vendor_patch/lib/$dep"
+        fi
     done
     HAS_BT=1
 else
